@@ -40,12 +40,24 @@ describe('BooksPage', () => {
     page.querySelector('button')?.click();
     await fixture.whenStable();
 
+    (page.querySelector('li input[type="checkbox"]') as HTMLInputElement).click();
+    await fixture.whenStable();
     (page.querySelector('li button') as HTMLButtonElement).click();
     await fixture.whenStable();
 
     const items = page.querySelectorAll('li');
     expect(items.length).toBe(1);
     expect(items[0].textContent).toContain('Debdas');
+  });
+
+  it('should show Delete only after a book is marked as read', async () => {
+    const { fixture, page } = await addBookByClick('Gora');
+    expect(page.querySelector('li button')).toBeNull();
+
+    (page.querySelector('li input[type="checkbox"]') as HTMLInputElement).click();
+    await fixture.whenStable();
+
+    expect(page.querySelector('li button')).toBeTruthy();
   });
 
   it('should mark a book as read when its checkbox is clicked', async () => {
@@ -57,5 +69,18 @@ describe('BooksPage', () => {
     await fixture.whenStable();
 
     expect(box.checked).toBe(true);
+  });
+
+  it('should show the empty message until a book is added', async () => {
+    const fixture = TestBed.createComponent(BooksPage);
+    await fixture.whenStable();
+    const page = fixture.nativeElement as HTMLElement;
+    expect(page.querySelector('.empty')).toBeTruthy();
+
+    (page.querySelector('input') as HTMLInputElement).value = 'Gora';
+    page.querySelector('button')?.click();
+    await fixture.whenStable();
+
+    expect(page.querySelector('.empty')).toBeNull();
   });
 });

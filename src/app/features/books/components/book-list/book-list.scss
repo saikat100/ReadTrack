@@ -10,12 +10,17 @@ li {
   display: flex;
   gap: $space-md;
   align-items: center;
-  padding: $space-sm 0;
+  min-height: 48px;
   border-bottom: 1px solid $border;
 
   &:last-child {
     border-bottom: none;
   }
+}
+
+.empty {
+  justify-content: center;
+  color: $text-muted;
 }
 
 input[type='checkbox'] {

@@ -47,16 +47,23 @@ describe('BookList', () => {
     const indexes: number[] = [];
     fixture.componentInstance.bookRemoved.subscribe((index) => indexes.push(index));
 
-    (page.querySelectorAll('li button')[1] as HTMLButtonElement).click();
+    (page.querySelector('li button') as HTMLButtonElement).click();
 
-    expect(indexes).toEqual([1]);
+    expect(indexes).toEqual([0]);
   });
 
-  it('should show a trash icon on the Delete button', () => {
+  it('should show a trash icon on the Delete button of a read book', () => {
     const icons = page.querySelectorAll('li button svg');
 
-    expect(icons.length).toBe(2);
+    expect(icons.length).toBe(1);
     expect(page.querySelector('li button')?.getAttribute('aria-label')).toBe('Delete book');
+  });
+
+  it('should show the Delete button only for read books', () => {
+    const items = page.querySelectorAll('li');
+
+    expect(items[0].querySelector('button')).toBeTruthy();
+    expect(items[1].querySelector('button')).toBeNull();
   });
 
   it('should mark only read books with the read style', () => {
@@ -64,5 +71,18 @@ describe('BookList', () => {
 
     expect(titles[0].classList.contains('read')).toBe(true);
     expect(titles[1].classList.contains('read')).toBe(false);
+  });
+
+  it('should not show the empty message when there are books', () => {
+    expect(page.querySelector('.empty')).toBeNull();
+  });
+
+  it('should show the empty message when there are no books', async () => {
+    fixture.componentRef.setInput('books', []);
+    await fixture.whenStable();
+
+    const items = page.querySelectorAll('li');
+    expect(items.length).toBe(1);
+    expect(items[0].textContent).toContain('No Books Added');
   });
 });

@@ -3,9 +3,13 @@
     <li>
       <input type="checkbox" [checked]="book.isRead" (change)="bookToggled.emit($index)" />
       <span class="title" [class.read]="book.isRead">{{ book.title }}</span>
-      <button (click)="bookRemoved.emit($index)" aria-label="Delete book">
-        <svg lucideTrash2></svg>
-      </button>
+      @if (book.isRead) {
+        <button (click)="bookRemoved.emit($index)" aria-label="Delete book">
+          <svg lucideTrash2></svg>
+        </button>
+      }
     </li>
+  } @empty {
+    <li class="empty">No Books Added</li>
   }
 </ul>
