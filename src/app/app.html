@@ -1,13 +1,4 @@
-<input #bookInput type="text" placeholder="Book name" />
-<button (click)="addBook(bookInput)">Add</button>
-
-<ul>
-  @for (book of books(); track $index) {
-    <li>
-      {{ book }}
-      <button (click)="removeBook($index)">Delete</button>
-    </li>
-  }
-</ul>
+<app-book-form (bookAdded)="addBook($event)" />
+<app-book-list [books]="books()" (bookRemoved)="removeBook($event)" />
 
 <router-outlet />

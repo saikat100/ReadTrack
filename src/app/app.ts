@@ -1,22 +1,19 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { BookForm } from './book-form/book-form';
+import { BookList } from './book-list/book-list';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, BookForm, BookList],
   selector: 'app-root',
   templateUrl: './app.html',
 })
 export class App {
   protected readonly books = signal<string[]>(this.loadBooks());
 
-  protected addBook(input: HTMLInputElement) {
-    const name = input.value.trim();
-    if (name === '') {
-      return;
-    }
+  protected addBook(name: string) {
     this.books.update((list) => [...list, name]);
     this.saveBooks();
-    input.value = '';
   }
 
   protected removeBook(index: number) {

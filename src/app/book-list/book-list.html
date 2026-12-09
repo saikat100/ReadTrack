@@ -1,0 +1,8 @@
+<ul>
+  @for (book of books(); track $index) {
+    <li>
+      {{ book }}
+      <button (click)="bookRemoved.emit($index)">Delete</button>
+    </li>
+  }
+</ul>
