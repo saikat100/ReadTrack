@@ -1,3 +1,10 @@
-<h1>{{ title() }}</h1>
+<input #bookInput type="text" placeholder="Book name" />
+<button (click)="addBook(bookInput)">Add</button>
+
+<ul>
+  @for (book of books(); track $index) {
+    <li>{{ book }}</li>
+  }
+</ul>
 
 <router-outlet />

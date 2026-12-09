@@ -3,11 +3,25 @@ import { App } from './app';
 
 describe('App', () => {
   beforeEach(async () => {
+    localStorage.clear();
     await TestBed.configureTestingModule({
       imports: [App],
     })
       .compileComponents();
   });
+
+  async function addBookByClick(name: string) {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const page = fixture.nativeElement as HTMLElement;
+    const input = page.querySelector('input') as HTMLInputElement;
+
+    input.value = name;
+    page.querySelector('button')?.click();
+    await fixture.whenStable();
+
+    return page;
+  }
 
   it('should create the app', () => {
     const fixture = TestBed.createComponent(App);
@@ -15,10 +29,33 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render Hello World', async () => {
-    const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello World');
+  it('should add a book to the list when Add is clicked', async () => {
+    const page = await addBookByClick('Pother Panchali');
+
+    const items = page.querySelectorAll('li');
+    expect(items.length).toBe(1);
+    expect(items[0].textContent).toContain('Pother Panchali');
+  });
+
+  it('should clear the input after adding', async () => {
+    const page = await addBookByClick('Debdas');
+
+    expect((page.querySelector('input') as HTMLInputElement).value).toBe('');
+  });
+
+  it('should not add an empty book', async () => {
+    const page = await addBookByClick('   ');
+
+    expect(page.querySelectorAll('li').length).toBe(0);
+  });
+
+  it('should keep the book after a refresh', async () => {
+    await addBookByClick('Gora');
+
+    const newFixture = TestBed.createComponent(App);
+    await newFixture.whenStable();
+    const page = newFixture.nativeElement as HTMLElement;
+
+    expect(page.querySelector('li')?.textContent).toContain('Gora');
   });
 });
