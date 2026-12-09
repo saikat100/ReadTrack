@@ -3,7 +3,10 @@
 
 <ul>
   @for (book of books(); track $index) {
-    <li>{{ book }}</li>
+    <li>
+      {{ book }}
+      <button (click)="removeBook($index)">Delete</button>
+    </li>
   }
 </ul>
 

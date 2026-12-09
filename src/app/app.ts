@@ -15,8 +15,17 @@ export class App {
       return;
     }
     this.books.update((list) => [...list, name]);
-    localStorage.setItem('books', JSON.stringify(this.books()));
+    this.saveBooks();
     input.value = '';
+  }
+
+  protected removeBook(index: number) {
+    this.books.update((list) => list.filter((_, i) => i !== index));
+    this.saveBooks();
+  }
+
+  private saveBooks() {
+    localStorage.setItem('books', JSON.stringify(this.books()));
   }
 
   private loadBooks(): string[] {
