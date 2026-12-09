@@ -47,4 +47,15 @@ describe('BooksPage', () => {
     expect(items.length).toBe(1);
     expect(items[0].textContent).toContain('Debdas');
   });
+
+  it('should mark a book as read when its checkbox is clicked', async () => {
+    const { fixture, page } = await addBookByClick('Gora');
+    const box = page.querySelector('li input[type="checkbox"]') as HTMLInputElement;
+    expect(box.checked).toBe(false);
+
+    box.click();
+    await fixture.whenStable();
+
+    expect(box.checked).toBe(true);
+  });
 });

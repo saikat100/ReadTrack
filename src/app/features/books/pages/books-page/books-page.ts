@@ -6,6 +6,7 @@ import { BookStore } from '../../services/book-store';
 @Component({
   imports: [BookForm, BookList],
   selector: 'app-books-page',
+  styleUrl: './books-page.scss',
   templateUrl: './books-page.html',
 })
 export class BooksPage {

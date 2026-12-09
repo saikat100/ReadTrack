@@ -1,8 +1,11 @@
 <ul>
   @for (book of books(); track $index) {
     <li>
-      {{ book }}
-      <button (click)="bookRemoved.emit($index)">Delete</button>
+      <input type="checkbox" [checked]="book.isRead" (change)="bookToggled.emit($index)" />
+      <span class="title" [class.read]="book.isRead">{{ book.title }}</span>
+      <button (click)="bookRemoved.emit($index)" aria-label="Delete book">
+        <svg lucideTrash2></svg>
+      </button>
     </li>
   }
 </ul>

@@ -1,0 +1,58 @@
+@use 'variables' as *;
+
+ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+li {
+  display: flex;
+  gap: $space-md;
+  align-items: center;
+  padding: $space-sm 0;
+  border-bottom: 1px solid $border;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  accent-color: $primary;
+  cursor: pointer;
+}
+
+.title {
+  flex: 1;
+
+  &.read {
+    color: $text-muted;
+    text-decoration: line-through;
+  }
+}
+
+button {
+  display: flex;
+  padding: $space-sm;
+  color: $text-muted;
+  cursor: pointer;
+  background: none;
+  border: none;
+  border-radius: $radius;
+
+  &:hover {
+    color: $danger;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+  }
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+}

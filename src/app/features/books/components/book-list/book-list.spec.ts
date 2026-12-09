@@ -11,7 +11,10 @@ describe('BookList', () => {
     }).compileComponents();
 
     fixture = TestBed.createComponent(BookList);
-    fixture.componentRef.setInput('books', ['Gora', 'Debdas']);
+    fixture.componentRef.setInput('books', [
+      { title: 'Gora', isRead: true },
+      { title: 'Debdas', isRead: false },
+    ]);
     await fixture.whenStable();
     page = fixture.nativeElement as HTMLElement;
   });
@@ -24,6 +27,22 @@ describe('BookList', () => {
     expect(items[1].textContent).toContain('Debdas');
   });
 
+  it('should tick the checkbox only for read books', () => {
+    const boxes = page.querySelectorAll<HTMLInputElement>('li input[type="checkbox"]');
+
+    expect(boxes[0].checked).toBe(true);
+    expect(boxes[1].checked).toBe(false);
+  });
+
+  it('should send the index when a checkbox is clicked', () => {
+    const indexes: number[] = [];
+    fixture.componentInstance.bookToggled.subscribe((index) => indexes.push(index));
+
+    page.querySelectorAll<HTMLInputElement>('li input[type="checkbox"]')[1].click();
+
+    expect(indexes).toEqual([1]);
+  });
+
   it('should send the index when Delete is clicked', () => {
     const indexes: number[] = [];
     fixture.componentInstance.bookRemoved.subscribe((index) => indexes.push(index));
@@ -31,5 +50,19 @@ describe('BookList', () => {
     (page.querySelectorAll('li button')[1] as HTMLButtonElement).click();
 
     expect(indexes).toEqual([1]);
+  });
+
+  it('should show a trash icon on the Delete button', () => {
+    const icons = page.querySelectorAll('li button svg');
+
+    expect(icons.length).toBe(2);
+    expect(page.querySelector('li button')?.getAttribute('aria-label')).toBe('Delete book');
+  });
+
+  it('should mark only read books with the read style', () => {
+    const titles = page.querySelectorAll('li .title');
+
+    expect(titles[0].classList.contains('read')).toBe(true);
+    expect(titles[1].classList.contains('read')).toBe(false);
   });
 });

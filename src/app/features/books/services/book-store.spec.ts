@@ -13,11 +13,14 @@ describe('BookStore', () => {
     expect(store.books()).toEqual([]);
   });
 
-  it('should add a book', () => {
+  it('should add books as not read', () => {
     store.add('Gora');
     store.add('Debdas');
 
-    expect(store.books()).toEqual(['Gora', 'Debdas']);
+    expect(store.books()).toEqual([
+      { title: 'Gora', isRead: false },
+      { title: 'Debdas', isRead: false },
+    ]);
   });
 
   it('should remove only the book at the given index', () => {
@@ -26,7 +29,19 @@ describe('BookStore', () => {
 
     store.remove(0);
 
-    expect(store.books()).toEqual(['Debdas']);
+    expect(store.books()).toEqual([{ title: 'Debdas', isRead: false }]);
+  });
+
+  it('should mark a book as read and back to unread', () => {
+    store.add('Gora');
+    store.add('Debdas');
+
+    store.toggleRead(1);
+    expect(store.books()[0].isRead).toBe(false);
+    expect(store.books()[1].isRead).toBe(true);
+
+    store.toggleRead(1);
+    expect(store.books()[1].isRead).toBe(false);
   });
 
   it('should keep added books after a refresh', () => {
@@ -35,7 +50,17 @@ describe('BookStore', () => {
     TestBed.resetTestingModule();
     const newStore = TestBed.inject(BookStore);
 
-    expect(newStore.books()).toEqual(['Gora']);
+    expect(newStore.books()).toEqual([{ title: 'Gora', isRead: false }]);
+  });
+
+  it('should keep the read mark after a refresh', () => {
+    store.add('Gora');
+    store.toggleRead(0);
+
+    TestBed.resetTestingModule();
+    const newStore = TestBed.inject(BookStore);
+
+    expect(newStore.books()[0].isRead).toBe(true);
   });
 
   it('should keep the deletion after a refresh', () => {

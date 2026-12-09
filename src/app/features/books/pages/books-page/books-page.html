@@ -1,2 +1,6 @@
 <app-book-form (bookAdded)="store.add($event)" />
-<app-book-list [books]="store.books()" (bookRemoved)="store.remove($event)" />
+<app-book-list
+  [books]="store.books()"
+  (bookRemoved)="store.remove($event)"
+  (bookToggled)="store.toggleRead($event)"
+/>

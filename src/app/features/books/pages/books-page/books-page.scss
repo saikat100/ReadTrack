@@ -1,0 +1,11 @@
+@use 'variables' as *;
+
+:host {
+  display: block;
+  max-width: 480px;
+  margin: $space-lg * 2 auto;
+  padding: $space-lg;
+  background: $surface;
+  border-radius: $radius;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
+}

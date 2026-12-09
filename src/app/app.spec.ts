@@ -4,6 +4,10 @@ import { App } from './app';
 import { routes } from './app.routes';
 
 describe('App', () => {
+  beforeAll(async () => {
+    await import('./features/books/books.routes');
+  }, 60000);
+
   beforeEach(async () => {
     localStorage.clear();
     await TestBed.configureTestingModule({

@@ -1,1 +1,14 @@
-/* You can add global styles to this file, and also import other style files */
+@use 'variables' as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: $text;
+  background: $background;
+}
