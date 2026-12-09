@@ -8,6 +8,6 @@ import { RouterOutlet } from '@angular/router';
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly title = signal('ReadTrack');
+  // পেজে যে লেখা দেখাবো
+  protected readonly title = signal('Hello World');
 }
-
